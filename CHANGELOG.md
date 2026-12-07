@@ -14,7 +14,7 @@
 
 ### Added
 - 저장소 초기화 (README)
-- 릴리스 관리를 위한 `VERSION`, `CHANGELOG.md` 추가
+- 릴리스 관리를 위한 `VERSION`, `CHANGELOG.md`, `RELEASING.md` 추가
 
 [Unreleased]: https://github.com/dudtjf67/-/compare/v0.2.0...HEAD
 [0.2.0]: https://github.com/dudtjf67/-/compare/v0.1.0...v0.2.0
