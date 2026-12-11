@@ -652,7 +652,14 @@ function doneExport() {
 }
 async function offer(data, name, okText) {
   const dl = await dlP;
-  if (!dl) { msg('이 화면에서는 파일 저장이 막혀 있어요. claude.ai에서 이 페이지를 열어 주세요.'); return; }
+  if (!dl) {
+    try {
+      const a = document.createElement('a'), url = URL.createObjectURL(data);
+      a.href = url; a.download = name; a.hidden = true; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000); msg(okText);
+    } catch (e) { msg('이 화면에서는 파일 저장이 막혀 있어요. claude.ai에서 이 페이지를 열어 주세요.'); }
+    return;
+  }
   try { const r = await dl.save({filename: name, data}); msg(r && r.status === 'delivered' ? '파일을 보냈어요.' : okText); }
   catch (e) { const c = e && e.code; msg({declined: '저장을 취소했어요.', rate_limited: '잠시 뒤에 다시 눌러 주세요.', too_large: '파일이 너무 커요. 구간을 줄여 보세요.', host_unavailable: '이 앱에서는 저장할 수 없어요. 브라우저나 컴퓨터에서 열어 주세요.'}[c] || '저장하지 못했어요.'); }
 }
